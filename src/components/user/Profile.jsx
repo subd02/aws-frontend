@@ -1,3 +1,4 @@
+import { API_URL } from "../../api";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -10,7 +11,7 @@ import "./profile.css";
 import RepositoryHeatmap from "./RepositoryHeatmap";
 
 async function request(path, options) {
-    const response = await fetch("http://localhost:3000/me/" + path, {
+    const response = await fetch(API_URL + "/me/" + path, {
         ...options,
         headers: { Authorization: "Bearer " + localStorage.getItem("token") }
     });

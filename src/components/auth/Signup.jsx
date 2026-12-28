@@ -1,3 +1,4 @@
+import { API_URL } from "../../api";
 import { useState } from "react";
 import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
@@ -21,7 +22,7 @@ const Signup = () => {
         e.preventDefault();
         try{
             setLoading(true);
-            const res= await axios.post("http://localhost:3000/signup",{
+            const res= await axios.post(API_URL + "/signup",{
                 email:email,
                 password:password,
                 username:username

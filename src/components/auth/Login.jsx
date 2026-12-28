@@ -1,3 +1,4 @@
+import { API_URL } from "../../api";
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { useAuth } from "../../authContext";
@@ -28,7 +29,7 @@ const Login = () => {
         e.preventDefault();
         try{
             setLoading(true);
-            const res= await axios.post('http://localhost:3000/login',{
+            const res= await axios.post(API_URL + "/login",{
                 email:email,
                 password:password,
             });
